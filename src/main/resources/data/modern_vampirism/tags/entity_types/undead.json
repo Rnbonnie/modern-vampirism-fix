@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:skeleton",
+    "minecraft:zombie",
+    "minecraft:wither_skeleton",
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:phantom",
+    "minecraft:stray",
+    "minecraft:zombie_villager",
+    "minecraft:zoglin"
+  ]
+}
