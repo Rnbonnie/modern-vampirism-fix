@@ -14,19 +14,30 @@ import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.MinecraftServer;
 
 public class UsePowerPacket {
-   public static void receive(MinecraftServer server, ServerPlayerEntity player, ServerPlayNetworkHandler handler, PacketByteBuf buf, PacketSender sender) {
-      NbtCompound plData = ((IEntityDataSaver)player).getPersistentData();
-      NbtCompound power = plData.getCompound("powers").getCompound("active");
-      Optional<AbstractPower> pwo = VampirePowers.get(power.getString("power"));
-      pwo.ifPresent(pw -> {
-         if (pw.getLevel(player) >= power.getInt("level")) {
-            pw.getActive(power.getInt("level")).ifPresent(pwr -> {
-               if (power.getInt("cooldown") == 0) {
-                  pwr.accept(player);
-                  VampireDataHelper.putCompoundInt(plData, List.of("powers", "active", "cooldown"), pw.getActiveCooldown(power.getInt("level")).get());
-               }
+    public static void receive(MinecraftServer server, ServerPlayerEntity player, ServerPlayNetworkHandler handler, PacketByteBuf buf, PacketSender sender) {
+        
+        // Здесь нет данных для чтения из buf, поэтому сразу переходим на серверный поток
+        
+        server.execute(() -> {
+            // Проверяем что игрок ещё онлайн
+            if (player.isDisconnected()) {
+                return;
+            }
+            
+            NbtCompound plData = ((IEntityDataSaver)player).getPersistentData();
+            NbtCompound power = plData.getCompound("powers").getCompound("active");
+            Optional<AbstractPower> pwo = VampirePowers.get(power.getString("power"));
+            
+            pwo.ifPresent(pw -> {
+                if (pw.getLevel(player) >= power.getInt("level")) {
+                    pw.getActive(power.getInt("level")).ifPresent(pwr -> {
+                        if (power.getInt("cooldown") == 0) {
+                            pwr.accept(player);
+                            VampireDataHelper.putCompoundInt(plData, List.of("powers", "active", "cooldown"), pw.getActiveCooldown(power.getInt("level")).get());
+                        }
+                    });
+                }
             });
-         }
-      });
-   }
+        });
+    }
 }
