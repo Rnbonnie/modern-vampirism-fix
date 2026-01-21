@@ -1,13 +1,13 @@
 package net.kastiel_cjelly.modern_vampirism.config;
 
-import net.minecraft.class_1297;
+import net.minecraft.entity.Entity;
 
 public class BloodTasteConfig {
-   public static int getFoodDelta(class_1297 victim) {
+   public static int getFoodDelta(Entity victim) {
       return 2;
    }
 
-   public static int getSaturation(class_1297 victim) {
+   public static int getSaturation(Entity victim) {
       return 5;
    }
 }

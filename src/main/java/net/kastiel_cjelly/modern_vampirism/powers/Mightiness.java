@@ -3,10 +3,10 @@ package net.kastiel_cjelly.modern_vampirism.powers;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
-import net.minecraft.class_1293;
-import net.minecraft.class_1294;
-import net.minecraft.class_1657;
-import net.minecraft.class_3222;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.network.ServerPlayerEntity;
 
 public class Mightiness extends AbstractPower {
    public Mightiness() {
@@ -19,17 +19,17 @@ public class Mightiness extends AbstractPower {
    }
 
    @Override
-   protected List<Consumer<class_3222>> getPassives() {
+   protected List<Consumer<ServerPlayerEntity>> getPassives() {
       return List.of(
-         player -> player.method_6092(new class_1293(class_1294.field_5910, 500, 0)),
-         player -> player.method_6092(new class_1293(class_1294.field_5907, 500, 1)),
+         player -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 500, 0)),
+         player -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 500, 1)),
          AbstractPower.EMPTY_POWER,
-         player -> player.method_6092(new class_1293(class_1294.field_5910, 500, 2))
+         player -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 500, 2))
       );
    }
 
    @Override
-   protected List<Consumer<class_1657>> getClientPassives() {
+   protected List<Consumer<PlayerEntity>> getClientPassives() {
       return List.of(AbstractPower.EMPTY_POWER_CLIENT, AbstractPower.EMPTY_POWER_CLIENT, AbstractPower.EMPTY_POWER_CLIENT, AbstractPower.EMPTY_POWER_CLIENT);
    }
 }

@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "package": "net.kastiel_cjelly.modern_vampirism.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "BatHitboxMixin",
+    "VampireNbtMixin",
+    "VampirismTotemMixin",
+    "VampireFoodMixin",
+    "VampireBreakBlockMixin",
+    "MobMixin",
+    "AnimalMixin",
+    "TemptGoalMixin",
+    "LivingMixin",
+    "MobGoalSelectorMixin",
+    "PlayerMixin",
+    "BlockItemMixin"
+  ],
+  "client": [
+    "ClientPlayerMixin",
+    "ClientWorldGetPlayerDataMixin",
+    "EntityMixin",
+    "PlayerEntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "modern_vampirism-refmap.json"
+}

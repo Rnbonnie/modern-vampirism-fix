@@ -1,7 +1,7 @@
 package net.kastiel_cjelly.modern_vampirism.utils;
 
-import net.minecraft.class_1309;
+import net.minecraft.entity.LivingEntity;
 
 public interface ISummoned {
-   void setSummoner(class_1309 var1);
+   void setSummoner(LivingEntity var1);
 }

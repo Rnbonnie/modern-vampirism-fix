@@ -1,23 +1,23 @@
 package net.kastiel_cjelly.modern_vampirism.effects;
 
-import net.minecraft.class_1291;
-import net.minecraft.class_1308;
-import net.minecraft.class_1309;
-import net.minecraft.class_4081;
-import net.minecraft.class_5131;
+import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.effect.StatusEffectCategory;
+import net.minecraft.entity.attribute.AttributeContainer;
 
-public class TranquilityEffect extends class_1291 {
+public class TranquilityEffect extends StatusEffect {
    public TranquilityEffect() {
-      super(class_4081.field_18273, 15921664);
+      super(StatusEffectCategory.NEUTRAL, 15921664);
    }
 
-   public boolean method_5552(int duration, int amplifier) {
+   public boolean canApplyUpdateEffect(int duration, int amplifier) {
       return true;
    }
 
-   public void method_5555(class_1309 entity, class_5131 attributes, int amplifier) {
-      if (entity instanceof class_1308 mob) {
-         mob.method_5980(null);
+   public void onApplied(LivingEntity entity, AttributeContainer attributes, int amplifier) {
+      if (entity instanceof MobEntity mob) {
+         mob.setTarget(null);
       }
    }
 }

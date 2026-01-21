@@ -8,72 +8,72 @@ import net.kastiel_cjelly.modern_vampirism.items.VampirismTotem;
 import net.kastiel_cjelly.modern_vampirism.networking.MVMessages;
 import net.kastiel_cjelly.modern_vampirism.networking.packet.SyncDataS2CPacket;
 import net.kastiel_cjelly.modern_vampirism.utils.IEntityDataSaver;
-import net.minecraft.class_1268;
-import net.minecraft.class_1282;
-import net.minecraft.class_1293;
-import net.minecraft.class_1294;
-import net.minecraft.class_1297;
-import net.minecraft.class_1299;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_1799;
-import net.minecraft.class_1937;
-import net.minecraft.class_2487;
-import net.minecraft.class_2561;
-import net.minecraft.class_3222;
-import net.minecraft.class_8111;
+import net.minecraft.util.Hand;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.text.Text;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.entity.damage.DamageTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(class_1309.class)
-public abstract class VampirismTotemMixin extends class_1297 {
+@Mixin(LivingEntity.class)
+public abstract class VampirismTotemMixin extends Entity {
    @Shadow
-   public native class_1799 method_5998(class_1268 var1);
+   public native ItemStack getStackInHand(Hand var1);
 
    @Shadow
-   public abstract void method_6033(float var1);
+   public abstract void setHealth(float var1);
 
    @Shadow
-   public abstract boolean method_6012();
+   public abstract boolean clearStatusEffects();
 
    @Shadow
-   public abstract boolean method_6092(class_1293 var1);
+   public abstract boolean addStatusEffect(StatusEffectInstance var1);
 
-   protected VampirismTotemMixin(class_1299<?> entityType_1, class_1937 world_1) {
+   protected VampirismTotemMixin(EntityType<?> entityType_1, World world_1) {
       super(entityType_1, world_1);
    }
 
    @Inject(at = @At("HEAD"), method = "tryUseTotem", cancellable = true)
-   public void useVampirismTotem(class_1282 damageSource_1, CallbackInfoReturnable<Boolean> callback) {
+   public void useVampirismTotem(DamageSource damageSource_1, CallbackInfoReturnable<Boolean> callback) {
       if (this.holdsTotem(this)) {
          AbstractClan clan = MVClans.NOONE;
-         if (damageSource_1.method_48792().equals(class_8111.field_42347)) {
+         if (damageSource_1.getType().equals(DamageTypes.OUT_OF_WORLD)) {
             callback.setReturnValue(false);
             return;
          }
 
          clan = this.deleteTotem(this, clan);
-         this.method_6033(1.0F);
-         this.method_6012();
-         this.method_6092(new class_1293(class_1294.field_5924, 125, 2));
-         this.method_6092(new class_1293(class_1294.field_5898, 350, 4));
-         this.method_6092(new class_1293(class_1294.field_5907, 100, 2));
-         this.method_37908().method_8421(this, (byte)39);
-         class_1657 player = (class_1657)this;
-         if (((IEntityDataSaver)player).getPersistentData().method_10550("clan") == 0) {
-            class_2487 exp = ((IEntityDataSaver)player).getPersistentData().method_10562("exp");
-            exp.method_10569("needed", 16);
-            ((IEntityDataSaver)player).getPersistentData().method_10566("exp", exp);
+         this.setHealth(1.0F);
+         this.clearStatusEffects();
+         this.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 125, 2));
+         this.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 350, 4));
+         this.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 100, 2));
+         this.getWorld().sendEntityStatus(this, (byte)39);
+         PlayerEntity player = (PlayerEntity)(Object)this;
+         if (((IEntityDataSaver)player).getPersistentData().getInt("clan") == 0) {
+            NbtCompound exp = ((IEntityDataSaver)player).getPersistentData().getCompound("exp");
+            exp.putInt("needed", 16);
+            ((IEntityDataSaver)player).getPersistentData().put("exp", exp);
          }
 
-         ((IEntityDataSaver)player).getPersistentData().method_10569("clan", clan.getNumber());
-         player.method_43496(class_2561.method_43471(clan.clanName));
-         if (this instanceof class_3222 sp) {
+         ((IEntityDataSaver)player).getPersistentData().putInt("clan", clan.getNumber());
+         player.sendMessage(Text.translatable(clan.clanName));
+         if ((Object)this instanceof ServerPlayerEntity sp) {
             SyncDataS2CPacket.syncData(sp);
-            ServerPlayNetworking.send(sp, MVMessages.SHOW_TOTEM_ID, PacketByteBufs.create().method_10793(clan.totem.method_7854()));
+            ServerPlayNetworking.send(sp, MVMessages.SHOW_TOTEM_ID, PacketByteBufs.create().writeItemStack(clan.totem.getDefaultStack()));
          }
 
          callback.setReturnValue(true);
@@ -81,21 +81,21 @@ public abstract class VampirismTotemMixin extends class_1297 {
    }
 
    private boolean holdsTotem(VampirismTotemMixin entity) {
-      return this.holdsTotemIn(entity, class_1268.field_5810) || this.holdsTotemIn(entity, class_1268.field_5808);
+      return this.holdsTotemIn(entity, Hand.OFF_HAND) || this.holdsTotemIn(entity, Hand.MAIN_HAND);
    }
 
-   private boolean holdsTotemIn(VampirismTotemMixin entity, class_1268 hand_2) {
-      return entity.method_5998(hand_2).method_7909().getClass() == VampirismTotem.class;
+   private boolean holdsTotemIn(VampirismTotemMixin entity, Hand hand_2) {
+      return entity.getStackInHand(hand_2).getItem().getClass() == VampirismTotem.class;
    }
 
    private AbstractClan deleteTotem(VampirismTotemMixin entity, AbstractClan clan) {
-      if (this.holdsTotemIn(entity, class_1268.field_5810)) {
-         clan = ((VampirismTotem)entity.method_5998(class_1268.field_5810).method_7909()).clan;
-         entity.method_5998(class_1268.field_5810).method_7934(1);
+      if (this.holdsTotemIn(entity, Hand.OFF_HAND)) {
+         clan = ((VampirismTotem)entity.getStackInHand(Hand.OFF_HAND).getItem()).clan;
+         entity.getStackInHand(Hand.OFF_HAND).decrement(1);
          return clan;
-      } else if (this.holdsTotemIn(entity, class_1268.field_5808)) {
-         clan = ((VampirismTotem)entity.method_5998(class_1268.field_5808).method_7909()).clan;
-         entity.method_5998(class_1268.field_5808).method_7934(1);
+      } else if (this.holdsTotemIn(entity, Hand.MAIN_HAND)) {
+         clan = ((VampirismTotem)entity.getStackInHand(Hand.MAIN_HAND).getItem()).clan;
+         entity.getStackInHand(Hand.MAIN_HAND).decrement(1);
          return clan;
       } else {
          return MVClans.NOONE;

@@ -7,23 +7,23 @@ import net.kastiel_cjelly.modern_vampirism.powers.AbstractPower;
 import net.kastiel_cjelly.modern_vampirism.powers.VampirePowers;
 import net.kastiel_cjelly.modern_vampirism.utils.IEntityDataSaver;
 import net.kastiel_cjelly.modern_vampirism.utils.VampireDataHelper;
-import net.minecraft.class_2487;
-import net.minecraft.class_2540;
-import net.minecraft.class_3222;
-import net.minecraft.class_3244;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.network.PacketByteBuf;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.MinecraftServer;
 
 public class UsePowerPacket {
-   public static void receive(MinecraftServer server, class_3222 player, class_3244 handler, class_2540 buf, PacketSender sender) {
-      class_2487 plData = ((IEntityDataSaver)player).getPersistentData();
-      class_2487 power = plData.method_10562("powers").method_10562("active");
-      Optional<AbstractPower> pwo = VampirePowers.get(power.method_10558("power"));
+   public static void receive(MinecraftServer server, ServerPlayerEntity player, ServerPlayNetworkHandler handler, PacketByteBuf buf, PacketSender sender) {
+      NbtCompound plData = ((IEntityDataSaver)player).getPersistentData();
+      NbtCompound power = plData.getCompound("powers").getCompound("active");
+      Optional<AbstractPower> pwo = VampirePowers.get(power.getString("power"));
       pwo.ifPresent(pw -> {
-         if (pw.getLevel(player) >= power.method_10550("level")) {
-            pw.getActive(power.method_10550("level")).ifPresent(pwr -> {
-               if (power.method_10550("cooldown") == 0) {
+         if (pw.getLevel(player) >= power.getInt("level")) {
+            pw.getActive(power.getInt("level")).ifPresent(pwr -> {
+               if (power.getInt("cooldown") == 0) {
                   pwr.accept(player);
-                  VampireDataHelper.putCompoundInt(plData, List.of("powers", "active", "cooldown"), pw.getActiveCooldown(power.method_10550("level")).get());
+                  VampireDataHelper.putCompoundInt(plData, List.of("powers", "active", "cooldown"), pw.getActiveCooldown(power.getInt("level")).get());
                }
             });
          }

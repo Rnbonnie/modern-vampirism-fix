@@ -1,33 +1,33 @@
 package net.kastiel_cjelly.modern_vampirism.mixin;
 
 import net.kastiel_cjelly.modern_vampirism.utils.IEntityGoalAccessor;
-import net.minecraft.class_1299;
-import net.minecraft.class_1308;
-import net.minecraft.class_1309;
-import net.minecraft.class_1355;
-import net.minecraft.class_1937;
-import net.minecraft.class_8152;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.ai.goal.GoalSelector;
+import net.minecraft.world.World;
+import net.minecraft.entity.Targeter;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
-@Mixin(class_1308.class)
-public abstract class MobGoalSelectorMixin extends class_1309 implements IEntityGoalAccessor, class_8152 {
+@Mixin(MobEntity.class)
+public abstract class MobGoalSelectorMixin extends LivingEntity implements IEntityGoalAccessor, Targeter {
    @Shadow
-   protected class_1355 field_6201;
+   protected GoalSelector goalSelector;
    @Shadow
-   protected class_1355 field_6185;
+   protected GoalSelector targetSelector;
 
-   protected MobGoalSelectorMixin(class_1299<? extends class_1309> entityType, class_1937 world) {
+   protected MobGoalSelectorMixin(EntityType<? extends LivingEntity> entityType, World world) {
       super(entityType, world);
    }
 
    @Override
-   public class_1355 getGoalSelector() {
-      return this.field_6201;
+   public GoalSelector getGoalSelector() {
+      return this.goalSelector;
    }
 
    @Override
-   public class_1355 getTargetSelector() {
-      return this.field_6185;
+   public GoalSelector getTargetSelector() {
+      return this.targetSelector;
    }
 }

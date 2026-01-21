@@ -1,10 +1,10 @@
 package net.kastiel_cjelly.modern_vampirism.effects;
 
-import net.minecraft.class_1291;
-import net.minecraft.class_4081;
+import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.entity.effect.StatusEffectCategory;
 
-public class GoodSmellingEffect extends class_1291 {
+public class GoodSmellingEffect extends StatusEffect {
    public GoodSmellingEffect() {
-      super(class_4081.field_18271, 12303104);
+      super(StatusEffectCategory.BENEFICIAL, 12303104);
    }
 }

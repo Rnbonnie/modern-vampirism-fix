@@ -5,23 +5,23 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
 import net.kastiel_cjelly.modern_vampirism.utils.VampireDataHelper;
-import net.minecraft.class_1657;
-import net.minecraft.class_3222;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.network.ServerPlayerEntity;
 
 public abstract class AbstractPower {
-   protected static final Consumer<class_3222> EMPTY_POWER = player -> {};
-   protected static final Consumer<class_1657> EMPTY_POWER_CLIENT = player -> {};
+   protected static final Consumer<ServerPlayerEntity> EMPTY_POWER = player -> {};
+   protected static final Consumer<PlayerEntity> EMPTY_POWER_CLIENT = player -> {};
    public final Set<Integer> activeIndexes;
 
    protected AbstractPower(Set<Integer> activeIndexes) {
       this.activeIndexes = activeIndexes;
    }
 
-   public Set<Consumer<class_3222>> getPassives(int lvl) {
+   public Set<Consumer<ServerPlayerEntity>> getPassives(int lvl) {
       return Set.copyOf(this.getPassives().subList(0, lvl));
    }
 
-   public Set<Consumer<class_1657>> getPassivesClient(int lvl) {
+   public Set<Consumer<PlayerEntity>> getPassivesClient(int lvl) {
       return Set.copyOf(this.getClientPassives().subList(0, lvl));
    }
 
@@ -39,13 +39,13 @@ public abstract class AbstractPower {
       return this.activeIndexes.contains(index);
    }
 
-   public int getLevel(class_1657 player) {
+   public int getLevel(PlayerEntity player) {
       return VampireDataHelper.getPowerLevel(player, this.getNbtName());
    }
 
-   protected abstract List<Consumer<class_3222>> getPassives();
+   protected abstract List<Consumer<ServerPlayerEntity>> getPassives();
 
-   public Optional<Consumer<class_3222>> getActive(int index) {
+   public Optional<Consumer<ServerPlayerEntity>> getActive(int index) {
       return Optional.empty();
    }
 
@@ -53,5 +53,5 @@ public abstract class AbstractPower {
       return Optional.empty();
    }
 
-   protected abstract List<Consumer<class_1657>> getClientPassives();
+   protected abstract List<Consumer<PlayerEntity>> getClientPassives();
 }

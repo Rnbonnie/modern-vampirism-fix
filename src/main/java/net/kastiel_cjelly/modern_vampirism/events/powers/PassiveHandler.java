@@ -4,7 +4,7 @@ import java.util.function.Consumer;
 import net.kastiel_cjelly.modern_vampirism.events.ForEachPlayer;
 import net.kastiel_cjelly.modern_vampirism.powers.AbstractPower;
 import net.kastiel_cjelly.modern_vampirism.utils.VampireDataHelper;
-import net.minecraft.class_3222;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.MinecraftServer;
 
 public class PassiveHandler extends ForEachPlayer {
@@ -17,10 +17,10 @@ public class PassiveHandler extends ForEachPlayer {
    }
 
    @Override
-   protected void doAction(MinecraftServer server, class_3222 player) {
+   protected void doAction(MinecraftServer server, ServerPlayerEntity player) {
       int lvl = VampireDataHelper.getPowerLevel(player, this.nbtName);
 
-      for (Consumer<class_3222> passive : this.power.getPassives(lvl)) {
+      for (Consumer<ServerPlayerEntity> passive : this.power.getPassives(lvl)) {
          passive.accept(player);
       }
    }

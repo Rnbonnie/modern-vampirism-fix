@@ -5,19 +5,19 @@ import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import net.kastiel_cjelly.modern_vampirism.networking.MVMessages;
 import net.kastiel_cjelly.modern_vampirism.utils.VampireDataHelper;
-import net.minecraft.class_1657;
-import net.minecraft.class_2540;
-import net.minecraft.class_3222;
-import net.minecraft.class_3244;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.network.PacketByteBuf;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.MinecraftServer;
 
 public class AddExpPacket {
-   public static void receive(MinecraftServer server, class_3222 player, class_3244 handler, class_2540 buf, PacketSender sender) {
+   public static void receive(MinecraftServer server, ServerPlayerEntity player, ServerPlayNetworkHandler handler, PacketByteBuf buf, PacketSender sender) {
       VampireDataHelper.addExp(player);
    }
 
-   public static void addExp(class_1657 player) {
-      class_2540 buf = PacketByteBufs.create();
+   public static void addExp(PlayerEntity player) {
+      PacketByteBuf buf = PacketByteBufs.create();
       ClientPlayNetworking.send(MVMessages.ADD_EXP_ID, buf);
    }
 }

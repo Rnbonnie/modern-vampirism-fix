@@ -1,53 +1,52 @@
 package net.kastiel_cjelly.modern_vampirism.utils;
 
 import java.util.EnumSet;
-import net.minecraft.class_1352;
-import net.minecraft.class_1352.class_4134;
+import net.minecraft.entity.ai.goal.Goal;
 
-public class TemporalGoal<T extends class_1352> extends class_1352 {
+public class TemporalGoal<T extends Goal> extends Goal {
    private final T goal;
 
    public TemporalGoal(T goal) {
       this.goal = goal;
    }
 
-   public boolean method_6264() {
-      return this.goal.method_6264();
+   public boolean canStart() {
+      return this.goal.canStart();
    }
 
-   public boolean method_6266() {
-      return this.goal.method_6266();
+   public boolean shouldContinue() {
+      return this.goal.shouldContinue();
    }
 
-   public boolean method_6267() {
-      return this.goal.method_6267();
+   public boolean canStop() {
+      return this.goal.canStop();
    }
 
-   public void method_6269() {
-      this.goal.method_6269();
+   public void start() {
+      this.goal.start();
    }
 
-   public void method_6270() {
-      this.goal.method_6270();
+   public void stop() {
+      this.goal.stop();
    }
 
-   public boolean method_38846() {
-      return this.goal.method_38846();
+   public boolean shouldRunEveryTick() {
+      return this.goal.shouldRunEveryTick();
    }
 
-   public void method_6268() {
-      this.goal.method_6268();
+   public void tick() {
+      this.goal.tick();
    }
 
-   public void method_6265(EnumSet<class_4134> controls) {
-      this.goal.method_6265(controls);
+   public void setControls(EnumSet<Goal.Control> controls) {
+      this.goal.setControls(controls);
    }
 
    public String toString() {
       return this.goal.toString();
    }
 
-   public EnumSet<class_4134> method_6271() {
-      return this.goal.method_6271();
+   public EnumSet<Goal.Control> getControls() {
+      return this.goal.getControls();
    }
 }

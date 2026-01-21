@@ -1,9 +1,9 @@
 package net.kastiel_cjelly.modern_vampirism.utils;
 
-import net.minecraft.class_1355;
+import net.minecraft.entity.ai.goal.GoalSelector;
 
 public interface IEntityGoalAccessor {
-   class_1355 getGoalSelector();
+   GoalSelector getGoalSelector();
 
-   class_1355 getTargetSelector();
+   GoalSelector getTargetSelector();
 }

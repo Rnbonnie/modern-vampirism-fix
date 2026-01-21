@@ -1,0 +1,11 @@
+v1	named	intermediary
+FIELD	net/kastiel_cjelly/modern_vampirism/mixin/MobMixin	Lnet/minecraft/entity/LivingEntity;	target	field_6199
+FIELD	net/kastiel_cjelly/modern_vampirism/mixin/ClientPlayerMixin	Lnet/minecraft/client/MinecraftClient;	client	field_3937
+FIELD	net/kastiel_cjelly/modern_vampirism/mixin/MobGoalSelectorMixin	Lnet/minecraft/entity/ai/goal/GoalSelector;	goalSelector	field_6201
+FIELD	net/kastiel_cjelly/modern_vampirism/mixin/MobGoalSelectorMixin	Lnet/minecraft/entity/ai/goal/GoalSelector;	targetSelector	field_6185
+METHOD	net/kastiel_cjelly/modern_vampirism/mixin/VampireFoodMixin	()Z	isFood	method_19263
+METHOD	net/kastiel_cjelly/modern_vampirism/mixin/PlayerEntityRendererMixin	(Lnet/minecraft/client/network/AbstractClientPlayerEntity;Lnet/minecraft/text/Text;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V	renderLabelIfPresent	method_4213
+METHOD	net/kastiel_cjelly/modern_vampirism/mixin/VampirismTotemMixin	(Lnet/minecraft/util/Hand;)Lnet/minecraft/item/ItemStack;	getStackInHand	method_5998
+METHOD	net/kastiel_cjelly/modern_vampirism/mixin/VampirismTotemMixin	(F)V	setHealth	method_6033
+METHOD	net/kastiel_cjelly/modern_vampirism/mixin/VampirismTotemMixin	()Z	clearStatusEffects	method_6012
+METHOD	net/kastiel_cjelly/modern_vampirism/mixin/VampirismTotemMixin	(Lnet/minecraft/entity/effect/StatusEffectInstance;)Z	addStatusEffect	method_6092

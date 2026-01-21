@@ -1,0 +1,102 @@
+{
+  "mappings": {
+    "net/kastiel_cjelly/modern_vampirism/mixin/AnimalMixin": {
+      "<init>": "Lnet/minecraft/class_1429;<init>(Lnet/minecraft/class_1299;Lnet/minecraft/class_1937;)V"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/BatHitboxMixin": {
+      "getActiveEyeHeight": "Lnet/minecraft/class_1657;method_18394(Lnet/minecraft/class_4050;Lnet/minecraft/class_4048;)F",
+      "getDimensions": "Lnet/minecraft/class_1657;method_18377(Lnet/minecraft/class_4050;)Lnet/minecraft/class_4048;"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/BlockItemMixin": {
+      "place(Lnet/minecraft/item/ItemPlacementContext;)Lnet/minecraft/util/ActionResult;": "Lnet/minecraft/class_1747;method_7712(Lnet/minecraft/class_1750;)Lnet/minecraft/class_1269;"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/ClientPlayerMixin": {
+      "init": "Lnet/minecraft/class_746;method_33689()V"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/ClientWorldGetPlayerDataMixin": {
+      "addPlayer": "Lnet/minecraft/class_638;method_18107(ILnet/minecraft/class_742;)V"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/EntityMixin": {
+      "getName": "Lnet/minecraft/class_1297;method_5477()Lnet/minecraft/class_2561;"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/LivingMixin": {
+      "applyDamage": "Lnet/minecraft/class_1309;method_6074(Lnet/minecraft/class_1282;F)V"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/MobMixin": {
+      "setTarget": "Lnet/minecraft/class_1308;method_5980(Lnet/minecraft/class_1309;)V"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/PlayerEntityRendererMixin": {
+      "render(Lnet/minecraft/client/network/AbstractClientPlayerEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V": "Lnet/minecraft/class_1007;method_4215(Lnet/minecraft/class_742;FFLnet/minecraft/class_4587;Lnet/minecraft/class_4597;I)V"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/PlayerMixin": {
+      "isBlockBreakingRestricted": "Lnet/minecraft/class_1657;method_21701(Lnet/minecraft/class_1937;Lnet/minecraft/class_2338;Lnet/minecraft/class_1934;)Z"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/TemptGoalMixin": {
+      "isTemptedBy": "Lnet/minecraft/class_1391;method_6312(Lnet/minecraft/class_1309;)Z"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/VampireBreakBlockMixin": {
+      "canHarvest": "Lnet/minecraft/class_1657;method_7305(Lnet/minecraft/class_2680;)Z"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/VampireFoodMixin": {
+      "use": "Lnet/minecraft/class_1792;method_7836(Lnet/minecraft/class_1937;Lnet/minecraft/class_1657;Lnet/minecraft/class_1268;)Lnet/minecraft/class_1271;"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/VampireNbtMixin": {
+      "readNbt": "Lnet/minecraft/class_1297;method_5651(Lnet/minecraft/class_2487;)V",
+      "writeNbt": "Lnet/minecraft/class_1297;method_5647(Lnet/minecraft/class_2487;)Lnet/minecraft/class_2487;"
+    },
+    "net/kastiel_cjelly/modern_vampirism/mixin/VampirismTotemMixin": {
+      "tryUseTotem": "Lnet/minecraft/class_1309;method_6095(Lnet/minecraft/class_1282;)Z"
+    }
+  },
+  "data": {
+    "named:intermediary": {
+      "net/kastiel_cjelly/modern_vampirism/mixin/AnimalMixin": {
+        "<init>": "Lnet/minecraft/class_1429;<init>(Lnet/minecraft/class_1299;Lnet/minecraft/class_1937;)V"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/BatHitboxMixin": {
+        "getActiveEyeHeight": "Lnet/minecraft/class_1657;method_18394(Lnet/minecraft/class_4050;Lnet/minecraft/class_4048;)F",
+        "getDimensions": "Lnet/minecraft/class_1657;method_18377(Lnet/minecraft/class_4050;)Lnet/minecraft/class_4048;"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/BlockItemMixin": {
+        "place(Lnet/minecraft/item/ItemPlacementContext;)Lnet/minecraft/util/ActionResult;": "Lnet/minecraft/class_1747;method_7712(Lnet/minecraft/class_1750;)Lnet/minecraft/class_1269;"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/ClientPlayerMixin": {
+        "init": "Lnet/minecraft/class_746;method_33689()V"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/ClientWorldGetPlayerDataMixin": {
+        "addPlayer": "Lnet/minecraft/class_638;method_18107(ILnet/minecraft/class_742;)V"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/EntityMixin": {
+        "getName": "Lnet/minecraft/class_1297;method_5477()Lnet/minecraft/class_2561;"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/LivingMixin": {
+        "applyDamage": "Lnet/minecraft/class_1309;method_6074(Lnet/minecraft/class_1282;F)V"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/MobMixin": {
+        "setTarget": "Lnet/minecraft/class_1308;method_5980(Lnet/minecraft/class_1309;)V"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/PlayerEntityRendererMixin": {
+        "render(Lnet/minecraft/client/network/AbstractClientPlayerEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V": "Lnet/minecraft/class_1007;method_4215(Lnet/minecraft/class_742;FFLnet/minecraft/class_4587;Lnet/minecraft/class_4597;I)V"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/PlayerMixin": {
+        "isBlockBreakingRestricted": "Lnet/minecraft/class_1657;method_21701(Lnet/minecraft/class_1937;Lnet/minecraft/class_2338;Lnet/minecraft/class_1934;)Z"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/TemptGoalMixin": {
+        "isTemptedBy": "Lnet/minecraft/class_1391;method_6312(Lnet/minecraft/class_1309;)Z"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/VampireBreakBlockMixin": {
+        "canHarvest": "Lnet/minecraft/class_1657;method_7305(Lnet/minecraft/class_2680;)Z"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/VampireFoodMixin": {
+        "use": "Lnet/minecraft/class_1792;method_7836(Lnet/minecraft/class_1937;Lnet/minecraft/class_1657;Lnet/minecraft/class_1268;)Lnet/minecraft/class_1271;"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/VampireNbtMixin": {
+        "readNbt": "Lnet/minecraft/class_1297;method_5651(Lnet/minecraft/class_2487;)V",
+        "writeNbt": "Lnet/minecraft/class_1297;method_5647(Lnet/minecraft/class_2487;)Lnet/minecraft/class_2487;"
+      },
+      "net/kastiel_cjelly/modern_vampirism/mixin/VampirismTotemMixin": {
+        "tryUseTotem": "Lnet/minecraft/class_1309;method_6095(Lnet/minecraft/class_1282;)Z"
+      }
+    }
+  }
+}

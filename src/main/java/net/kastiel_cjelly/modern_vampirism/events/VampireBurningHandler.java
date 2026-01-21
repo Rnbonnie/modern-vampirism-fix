@@ -2,33 +2,33 @@ package net.kastiel_cjelly.modern_vampirism.events;
 
 import net.kastiel_cjelly.modern_vampirism.utils.IEntityDataSaver;
 import net.kastiel_cjelly.modern_vampirism.utils.VampireDataHelper;
-import net.minecraft.class_3222;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.MinecraftServer;
 
 public class VampireBurningHandler extends ForEachPlayer {
-   private boolean shouldBurn(class_3222 player, IEntityDataSaver plData) {
-      return player.method_37908().method_8311(player.method_24515())
+   private boolean shouldBurn(ServerPlayerEntity player, IEntityDataSaver plData) {
+      return player.getWorld().isSkyVisible(player.getBlockPos())
          && VampireDataHelper.isVampire(player)
-         && player.method_37908().method_8530()
-         && !player.method_37908().method_8419()
-         && !player.method_37908().method_8546();
+         && player.getWorld().isDay()
+         && !player.getWorld().isRaining()
+         && !player.getWorld().isThundering();
    }
 
-   private boolean hasNoHelmet(class_3222 player) {
-      return player.method_31548().method_7372(3).method_7960();
+   private boolean hasNoHelmet(ServerPlayerEntity player) {
+      return player.getInventory().getArmorStack(3).isEmpty();
    }
 
    @Override
-   protected void doAction(MinecraftServer server, class_3222 player) {
+   protected void doAction(MinecraftServer server, ServerPlayerEntity player) {
       IEntityDataSaver plData = (IEntityDataSaver)player;
       if (this.shouldBurn(player, plData)) {
          if (this.hasNoHelmet(player)) {
-            player.method_5639(2);
+            player.setOnFireFor(2);
             return;
          }
 
-         if (player.method_31548().method_7372(3).method_7963()) {
-            player.method_31548().method_7372(3).method_7956(1, player, x -> {});
+         if (player.getInventory().getArmorStack(3).isDamageable()) {
+            player.getInventory().getArmorStack(3).damage(1, player, x -> {});
          }
       }
    }
