@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:zombie",
+    "minecraft:enderman",
+    "minecraft:spider",
+    "minecraft:glow_squid",
+    "minecraft:warden",
+    "minecraft:husk",
+    "minecraft:drowned"
+  ]
+}
