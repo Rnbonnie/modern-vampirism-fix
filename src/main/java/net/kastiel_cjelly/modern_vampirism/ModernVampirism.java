@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.kastiel_cjelly.modern_vampirism.clans.AbstractClan;
 import net.kastiel_cjelly.modern_vampirism.clans.MVClans;
 import net.kastiel_cjelly.modern_vampirism.effects.MVEffects;
+import net.kastiel_cjelly.modern_vampirism.enchantments.MVEnchantments;
 import net.kastiel_cjelly.modern_vampirism.events.MVEvents;
 import net.kastiel_cjelly.modern_vampirism.items.MVItems;
 import net.kastiel_cjelly.modern_vampirism.networking.MVMessages;
@@ -22,6 +23,7 @@ public class ModernVampirism implements ModInitializer {
       MVClans.register();
       MVEvents.register();
       MVEffects.register();
+      MVEnchantments.register();
       VampirePowers.register();
       AbstractClan.injectTotems();
    }

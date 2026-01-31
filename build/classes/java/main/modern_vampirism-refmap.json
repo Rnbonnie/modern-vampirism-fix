@@ -38,6 +38,7 @@
       "canHarvest": "Lnet/minecraft/class_1657;method_7305(Lnet/minecraft/class_2680;)Z"
     },
     "net/kastiel_cjelly/modern_vampirism/mixin/VampireFoodMixin": {
+      "finishUsing": "Lnet/minecraft/class_1792;method_7861(Lnet/minecraft/class_1799;Lnet/minecraft/class_1937;Lnet/minecraft/class_1309;)Lnet/minecraft/class_1799;",
       "use": "Lnet/minecraft/class_1792;method_7836(Lnet/minecraft/class_1937;Lnet/minecraft/class_1657;Lnet/minecraft/class_1268;)Lnet/minecraft/class_1271;"
     },
     "net/kastiel_cjelly/modern_vampirism/mixin/VampireNbtMixin": {
@@ -88,6 +89,7 @@
         "canHarvest": "Lnet/minecraft/class_1657;method_7305(Lnet/minecraft/class_2680;)Z"
       },
       "net/kastiel_cjelly/modern_vampirism/mixin/VampireFoodMixin": {
+        "finishUsing": "Lnet/minecraft/class_1792;method_7861(Lnet/minecraft/class_1799;Lnet/minecraft/class_1937;Lnet/minecraft/class_1309;)Lnet/minecraft/class_1799;",
         "use": "Lnet/minecraft/class_1792;method_7836(Lnet/minecraft/class_1937;Lnet/minecraft/class_1657;Lnet/minecraft/class_1268;)Lnet/minecraft/class_1271;"
       },
       "net/kastiel_cjelly/modern_vampirism/mixin/VampireNbtMixin": {

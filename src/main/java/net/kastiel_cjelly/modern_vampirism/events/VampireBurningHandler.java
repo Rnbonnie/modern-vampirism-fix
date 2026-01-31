@@ -2,6 +2,8 @@ package net.kastiel_cjelly.modern_vampirism.events;
 
 import net.kastiel_cjelly.modern_vampirism.utils.IEntityDataSaver;
 import net.kastiel_cjelly.modern_vampirism.utils.VampireDataHelper;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.kastiel_cjelly.modern_vampirism.enchantments.MVEnchantments;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.MinecraftServer;
 
@@ -28,6 +30,9 @@ public class VampireBurningHandler extends ForEachPlayer {
          }
 
          if (player.getInventory().getArmorStack(3).isDamageable()) {
+            if (EnchantmentHelper.getLevel(MVEnchantments.SUNSCREEN, player.getInventory().getArmorStack(3)) > 0) {
+               return;
+            }
             player.getInventory().getArmorStack(3).damage(1, player, x -> {});
          }
       }
